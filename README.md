@@ -15,7 +15,7 @@ Layers: route → controller → service → repository. Only repositories run S
 
 1. `npm install`
 2. Copy `.env.example` to `.env` and fill in the values.
-3. Run `schema.sql` on your database (NeonDB SQL Editor, or `psql "$DATABASE_URL" -f schema.sql`).
+3. Tables are created automatically when the server starts.
 4. `npm run dev` for development, or `npm run build && npm start`.
 
 ## Environment variables
