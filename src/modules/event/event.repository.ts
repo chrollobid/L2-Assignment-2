@@ -1,4 +1,4 @@
-import { pool } from "../../config/db";
+import { pool } from "../../db";
 import type { Queryable } from "../../repositories/transaction";
 import type { CreateEventInput, UpdateEventInput } from "./event.validation";
 
@@ -22,8 +22,14 @@ const COLUMNS = `id, title, description, category, date, location, total_seats,
 
 // Only these names can ever appear in the dynamic SET clause
 const UPDATABLE = [
-  "title", "description", "category", "date", "location",
-  "total_seats", "price", "available_seats",
+  "title",
+  "description",
+  "category",
+  "date",
+  "location",
+  "total_seats",
+  "price",
+  "available_seats",
 ] as const;
 
 export const create = async (input: CreateEventInput, organizerId: number) => {
@@ -32,8 +38,16 @@ export const create = async (input: CreateEventInput, organizerId: number) => {
        total_seats, available_seats, price, organizer_id)
      VALUES ($1, $2, $3, $4, $5, $6, $6, $7, $8)
      RETURNING ${COLUMNS}`,
-    [input.title, input.description, input.category, input.date, input.location,
-      input.total_seats, input.price, organizerId],
+    [
+      input.title,
+      input.description,
+      input.category,
+      input.date,
+      input.location,
+      input.total_seats,
+      input.price,
+      organizerId,
+    ],
   );
   return rows[0]!;
 };
@@ -54,7 +68,10 @@ export const findAll = async (search?: string) => {
 };
 
 export const findById = async (id: number, db: Queryable = pool) => {
-  const { rows } = await db.query<EventRow>(`SELECT ${COLUMNS} FROM events WHERE id = $1`, [id]);
+  const { rows } = await db.query<EventRow>(
+    `SELECT ${COLUMNS} FROM events WHERE id = $1`,
+    [id],
+  );
   return rows[0];
 };
 
