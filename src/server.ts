@@ -1,7 +1,7 @@
 import express from "express";
-import { initDB } from "./db";
+import { initDB } from "./config/db";
 import app from "./app";
-import config from "./config";
+import config from "./config/env";
 const main = async () => {
   await initDB();
   app.listen(config.port, () => {

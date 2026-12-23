@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
-import config from "../config";
+import config from "../config/env";
 import type { Role } from "../types";
 import { AppError } from "../utils/AppError";
 

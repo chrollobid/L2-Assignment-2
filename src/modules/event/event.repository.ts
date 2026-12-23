@@ -1,4 +1,4 @@
-import { pool } from "../../db";
+import { pool } from "../../config/db";
 import type { Queryable } from "../../repositories/transaction";
 import type { CreateEventInput, UpdateEventInput } from "./event.validation";
 

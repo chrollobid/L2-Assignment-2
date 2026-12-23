@@ -1,5 +1,5 @@
 import type { Pool, PoolClient } from "pg";
-import { pool } from "../db";
+import { pool } from "../config/db";
 
 export type Queryable = Pool | PoolClient;
 

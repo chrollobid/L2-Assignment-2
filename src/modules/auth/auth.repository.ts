@@ -1,4 +1,4 @@
-import { pool } from "../../db";
+import { pool } from "../../config/db";
 import type { SignupInput } from "./auth.validation";
 
 export interface UserRow {
