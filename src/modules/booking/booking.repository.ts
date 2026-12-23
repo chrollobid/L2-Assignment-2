@@ -1,4 +1,4 @@
-import { pool } from "../../config";
+import { pool } from "../../db";
 import type { Queryable } from "../../repositories/transaction";
 
 export interface BookingRow {
