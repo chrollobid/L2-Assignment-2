@@ -4,6 +4,11 @@ import express, {
   type Response,
 } from "express";
 import cors from "cors";
+import { authRouter } from "./modules/auth/auth.route";
+import { eventRouter } from "./modules/event/event.route";
+import { bookingRouter } from "./modules/booking/booking.route";
+import { AppError } from "./utils/AppError";
+import { errorHandler } from "./middleware/error.middleware";
 
 const app: Application = express();
 
@@ -16,13 +21,13 @@ app.get("/", (req: Request, res: Response) => {
   res.json({ success: true, message: "EventHive API is running", data: null });
 });
 
-app.get("/", (req: Request, res: Response) => {
-  //   res.send("Hello World!");
-  res.status(200).json({
-    success: true,
-    message: "This is root route pf EventHive",
-    author: "Abid",
-  });
+app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/events", eventRouter);
+app.use("/api/v1/bookings", bookingRouter);
+
+app.use(() => {
+  throw new AppError(404, "Route not found");
 });
+app.use(errorHandler);
 
 export default app;
