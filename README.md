@@ -2,7 +2,7 @@
 
 Event and ticket booking REST API with seat inventory and role-based access.
 
-- **Live URL:** TODO
+- **Live URL:** : (https://eventhive-lac.vercel.app/)
 - **Interview video:** TODO
 
 ## Tech stack

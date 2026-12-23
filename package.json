@@ -4,8 +4,8 @@
   "description": "",
   "main": "server.ts",
   "scripts": {
-    "dev": "tsx watch ./src/server.ts",
-    "build": "tsc --noEmit && tsup src/server.ts --format esm --clean",
+    "dev": "tsx watch  src/server.ts",
+    "build": "tsup",
     "start": "node dist/server.js"
   },
   "keywords": [],
