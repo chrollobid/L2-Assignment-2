@@ -1,6 +1,5 @@
 import { pool } from "../../db";
 import type { Queryable } from "../../repositories/transaction";
-
 export interface BookingRow {
   id: number;
   event_id: number;
