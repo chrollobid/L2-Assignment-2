@@ -3,7 +3,6 @@ import { pool } from "../config/db";
 
 export type Queryable = Pool | PoolClient;
 
-/** Runs the work on one connection: all of it is saved, or none of it. */
 export const withTransaction = async <T>(
   work: (client: PoolClient) => Promise<T>,
 ): Promise<T> => {
